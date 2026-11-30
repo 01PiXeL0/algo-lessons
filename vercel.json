@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vitepress",
+  "buildCommand": "npm run build",
+  "outputDirectory": "docs/.vitepress/dist",
+  "cleanUrls": true,
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "docs/{lessons/**,.vitepress/topics.json}"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+/* Небольшие правки стандартной темы VitePress */
+.vp-doc table { display: table; width: 100%; }
+.vp-doc .complexity td:not(:first-child) { font-family: var(--vp-font-family-mono); font-size: 0.9em; }
+.VPHero .tagline { max-width: 640px; }
