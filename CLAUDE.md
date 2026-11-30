@@ -11,7 +11,7 @@
 
 ## Стек и команды
 
-VitePress 1.6, Vue 3, TypeScript; серверные функции на Node (формат Vercel: `export const POST = handle(async request => ...)` с Web Request/Response); OpenAI Chat Completions через `fetch`, без SDK; Upstash Redis через REST для статистики. Сторонних зависимостей, кроме vitepress, нет.
+VitePress 1.6, Vue 3, TypeScript; серверные функции на Node (формат Vercel: `export const POST = handle(async request => ...)` с Web Request/Response); OpenAI Chat Completions через `fetch`, без SDK; статистика и лимиты в Postgres (Supabase, подключена через интеграцию Vercel, библиотека `postgres`; таблицы ai_counters и ai_questions создаются сами), запасные варианты — Upstash Redis через REST или память.
 
 ```bash
 npm install
@@ -36,13 +36,11 @@ npm run build          # проверить перед пушем: VitePress п�
 - Программа курса (`docs/program.md`): 15 недель, 5 ECTS, результаты обучения РО1–РО6, оценивание, правила работы с ИИ, литература.
 - Все 9 уроков написаны полностью: лекции, по 5–6 задач с решениями, по 8 вопросов теста, по 3 настоящих видео (проверены через YouTube oEmbed, встраивание разрешено).
 - Весь код из лекций и решений прогнан на примерах из условий: ответы совпадают.
-- ИИ-функции и админка проверены на заглушке OpenAI; с настоящим ключом ещё не запускались.
 
-Не сделано (действия владельца):
-1. Создать проект на Vercel, задать переменные, подключить Upstash Redis (шаги в README).
-2. Создать fine-grained токен GitHub для админки.
-3. Проверить ИИ с настоящим ключом и подобрать модель.
-4. Положить требования предмета в `материалы/`, если они есть.
+Опубликовано на Vercel: https://algo-lessons.vercel.app (проект algo-lessons, команда yaroslavs-projects-d0106a48; папка привязана через `vercel link`).
+- Переменные заданы в Vercel (ключи как Secret), Supabase подключена. Проверено на настоящем ключе: чат, проверка решений, генерация тестов, черновик в админке, вход, чтение из GitHub, запись статистики в Supabase.
+- Не проверено: сохранение правки из админки в GitHub (создаёт коммит) — владелец проверит сам.
+- Тестовые копии (preview) закрыты защитой Vercel; проверять их через `npx vercel curl <полный URL>` с `MSYS_NO_PATHCONV=1` в Git Bash.
 
 ## Правила
 
