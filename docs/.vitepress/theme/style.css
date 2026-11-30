@@ -2,3 +2,8 @@
 .vp-doc table { display: table; width: 100%; }
 .vp-doc .complexity td:not(:first-child) { font-family: var(--vp-font-family-mono); font-size: 0.9em; }
 .VPHero .tagline { max-width: 640px; }
+
+/* Название сайта не должно вылезать за левую колонку, когда открыто меню уроков */
+@media (min-width: 960px) {
+  .VPNavBarTitle .title { font-size: 14px; white-space: nowrap; }
+}

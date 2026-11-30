@@ -149,7 +149,7 @@ async function createLesson() {
 
 // Статистика
 type Stats = {
-  persistent: boolean; model: string; aiConfigured: boolean; githubConfigured: boolean; localMode: boolean
+  persistent: boolean; backend: string; model: string; aiConfigured: boolean; githubConfigured: boolean; localMode: boolean
   total: Record<string, number>; kind: Record<string, number>; lesson: Record<string, number>
   days: { day: string; requests: number; tokens: number }[]
   questions: { t: string; slug: string; q: string }[]
@@ -300,7 +300,7 @@ onMounted(async () => {
             <li :class="stats.aiConfigured ? 'y' : 'n'">{{ stats.aiConfigured ? '✓' : '✗' }} Ключ OpenAI {{ stats.aiConfigured ? 'задан' : 'не задан' }}</li>
             <li v-if="stats.localMode" class="n">! Локальный режим: правки сохраняются в файлы на этом компьютере, без коммита в GitHub</li>
             <li v-else :class="stats.githubConfigured ? 'y' : 'n'">{{ stats.githubConfigured ? '✓' : '✗' }} Токен GitHub {{ stats.githubConfigured ? 'задан' : 'не задан: сохранение не работает' }}</li>
-            <li :class="stats.persistent ? 'y' : 'n'">{{ stats.persistent ? '✓' : '!' }} {{ stats.persistent ? 'Статистика хранится в Redis' : 'Redis не подключён: статистика сбрасывается при перезапуске' }}</li>
+            <li :class="stats.persistent ? 'y' : 'n'">{{ stats.persistent ? '✓' : '!' }} {{ stats.persistent ? `Статистика хранится в базе (${stats.backend === 'postgres' ? 'Postgres' : 'Redis'})` : 'База не подключена: статистика сбрасывается при перезапуске' }}</li>
           </ul>
 
           <h3>Запросы к ИИ за 14 дней</h3>
